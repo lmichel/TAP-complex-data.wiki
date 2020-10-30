@@ -1,3 +1,3 @@
-Welcome to the TAP-complex-data wiki!
+# Welcome to the TAP-complex-data wiki!
 
-[API](apispec)
+[API](apisspec)

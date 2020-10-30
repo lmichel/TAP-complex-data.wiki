@@ -24,3 +24,13 @@
 - **Return**: A dictionary with the action status.
   - Succes: Dict with the following keys `{tapservice, schema, table}`
   - Failure: `{status:failed, message ("No active TAP connection")}`
+
+## JSON. map getter
+- **Method**: 
+  - `getServiveMap`
+- **Action**:
+  - Returns the JSON map of the current connection
+- **Params**: None
+- **Return**: A dictionary with the action status.
+  - Succes: JSON map
+  - Failure: `{status:failed, message ("No active TAP connection")}`

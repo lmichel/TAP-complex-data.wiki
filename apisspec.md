@@ -114,3 +114,29 @@
   - Failure: 
     - Not connected: `{status:failed, message: "No active TAP connection"}`
     - Other error: `{status:failed, message: error_message}`
+
+## Joint table ids getter
+- **Method**: 
+  - `getTableQueryIds`
+- **Params**: 
+  - `table`: string 
+- **Action**:
+  - Returns the ids returned  by the ADQL query on `table` filtered by all constraints put on joint tables at any levels.
+- **Return**: A status with an id list.
+  - Succes: `{status: ok, root_ids: [id1, id2...]}`
+  - Failure: 
+    - Not connected: `{status:failed, message: "No active TAP connection"}`
+    - Other error: `{status:failed, message: error_message}`
+
+## Table field getter
+- **Method**: 
+  - `getTableFields`
+- **Params**: 
+  - `table`: string 
+- **Action**:
+  - Returns all fields of root table rows returned  by the ADQL query on `table` filtered by all constraints put on joint tables at any levels.
+- **Return**: A status with a list of field value arrays.
+  - Succes: `{status: ok, field_values: [[field1, field2...],[field1, field2...]..]}`
+  - Failure: 
+    - Not connected: `{status:failed, message: "No active TAP connection"}`
+    - Other error: `{status:failed, message: error_message}`

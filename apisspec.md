@@ -5,7 +5,7 @@
 - In case of failurem the returned message are like `{status:failed_or_other_status, message: "..."}`. The `message` content is case specific.
 - Table names can be given as qualified names (schema.table) or not (table)
 - Table names are never returned qualified names (schema.table) but always as simple table names
-- The column descriptors (namely attribute handler) always have the same structure `{name, db_name, type, ucd, utype, description, range}`
+- The column descriptors (namely `Attribute_Handler`) always have the same structure `{name, db_name, type, ucd, utype, description, range}`
   - Only db_name and type have alzays to be set
   - If no name is given `name` takes the `dn_name` value.
   - All fields must be in the response, even those taht are not set
@@ -96,9 +96,21 @@
   - None
 - **Action**:
   - Returns the ids returned  by the ADQL query on the root table filtered by all constraints put on joint tables at any levels.
-- **Return**: A status with an id lsit.
+- **Return**: A status with an id list.
   - Succes: `{status: ok, root_ids: [id1, id2...]}`
   - Failure: 
     - Not connected: `{status:failed, message: "No active TAP connection"}`
     - Other error: `{status:failed, message: error_message}`
 
+## Root field getter
+- **Method**: 
+  - `getRootFields`
+- **Params**: 
+  - None
+- **Action**:
+  - Returns all fields of root table rows returned  by the ADQL query on the root table filtered by all constraints put on joint tables at any levels.
+- **Return**: A status with a list of field value arrays.
+  - Succes: `{status: ok, field_values: [[field1, field2...],[field1, field2...]..]}`
+  - Failure: 
+    - Not connected: `{status:failed, message: "No active TAP connection"}`
+    - Other error: `{status:failed, message: error_message}`

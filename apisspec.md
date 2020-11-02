@@ -86,3 +86,15 @@
     - Other error: `{status:failed, message: query error message}`
 
 ## ADQL query ids getter
+- **Method**: 
+  - `getRootQueryIds`
+- **Params**: 
+  - None
+- **Action**:
+  - Returns the ids returned  by the ADQL query on the root table filtered by all constraints put on joint tables at any levels.
+- **Return**: A status with an id lsit.
+  - Succes: `{status: ok, root_ids: [id1, id2...]}`
+  - Failure: 
+    - Not connected: `{status:failed, message: "No active TAP connection"}`
+    - Other error: `{status:failed, message: error_message}`
+

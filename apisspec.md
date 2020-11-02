@@ -25,6 +25,17 @@
   - Succes: `{status: ok}`
   - Failure: `{status:failed, message: "..."}`
 
+## Disconnect a TAP service
+- **Method**: 
+  - `disconnect`
+- **Action**:
+  - Disconnect the TAP service
+  - Reset all stored data
+- **Params**: None
+- **Return**: A dictionary with the action status.
+  - Succes: `{status: ok}`
+  - Failure: `{status:failed, message: "..."}`
+
 ## TAP service getter
 - **Method**: 
   - `getConnector`
@@ -156,12 +167,37 @@
 
 ## Constraint setter
 - **Method**: 
-  - `getSetTableConstraint`
+  - `setTableConstraint`
 - **Params**: 
   - `table`: string : table on which the constraint is set (root table if undefined)  
   - `constraint`: string : ADQ constraint (to be put after a WHERE: no aggregation)
 - **Action**:
   - Writes the constraint at he right place in the object map.
+- **Return**: the operation status.
+  - Succes: `{status: ok}`
+  - Failure: 
+    - Not connected: `{status:failed, message: "No active TAP connection"}`
+    - Other error: `{status:failed, message: error_message}`
+
+## Constraint reset
+- **Method**: 
+  - `resetTableConstraint`
+- **Params**: 
+  - `table`: string : table on which the constraint is reset (root table if undefined)  
+- **Action**:
+  - Removes the `table` constraints from the object map.
+- **Return**: the operation status.
+  - Succes: `{status: ok}`
+  - Failure: 
+    - Not connected: `{status:failed, message: "No active TAP connection"}`
+    - Other error: `{status:failed, message: error_message}`
+
+## All constraint reset
+- **Method**: 
+  - `resetAllTableConstraint`
+- **Params**: None
+- **Action**:
+  - Removes all constraints on the object map.
 - **Return**: the operation status.
   - Succes: `{status: ok}`
   - Failure: 

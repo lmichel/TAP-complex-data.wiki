@@ -71,3 +71,18 @@
     - Not connected: `{status:failed, message: "No active TAP connection"}`
     - Other error: `{status:failed, message:"table 'baseTable' is not part of the object map"}`
 
+## ADQL query runner
+- **Method**: 
+  - `getRunRootQuery`
+- **Params**: 
+  - None
+- **Action**:
+  - Runs the ADQL query returning all the ids of the root table filtered by all constraints put on joint tables at any levels.
+    This method uses the async/await pattern to be synchrone like.
+- **Return**: A status with the number of records found.
+  - Succes: `{status: ok, result_size: size}`
+  - Failure: 
+    - Not connected: `{status:failed, message: "No active TAP connection"}`
+    - Other error: `{status:failed, message: query error message}`
+
+## ADQL query ids getter

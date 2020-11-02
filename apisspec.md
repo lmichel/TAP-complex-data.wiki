@@ -153,3 +153,17 @@
   - Failure: 
     - Not connected: `{status:failed, message: "No active TAP connection"}`
     - Other error: `{status:failed, message: error_message}`
+
+## Constraint setter
+- **Method**: 
+  - `getSetTableConstraint`
+- **Params**: 
+  - `table`: string : table on which the constraint is set (root table if undefined)  
+  - `constraint`: string : ADQ constraint (to be put after a WHERE: no aggregation)
+- **Action**:
+  - Writes the constraint at he right place in the object map.
+- **Return**: the operation status.
+  - Succes: `{status: ok}`
+  - Failure: 
+    - Not connected: `{status:failed, message: "No active TAP connection"}`
+    - Other error: `{status:failed, message: error_message}`

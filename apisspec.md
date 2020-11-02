@@ -1,5 +1,11 @@
 # Javascript API specifications
 
+## General rules
+- In any cases, all functions return a JSON with a field named `status` which value is set as `ok` in case of success. The rest of the messages is specific to each service. 
+- In case of failurem the returned message are like `{status:failed_or_other_status, message: "..."}`. The `message` content is case specific.
+- Table names can be given as qualified names (schema.table) or not (table)
+- Table names are never returned qualified names (schema.table) but always as simple table names
+
 ## Connect a TAP service
 - **Method**: 
   - `connect`
@@ -13,7 +19,7 @@
   - `table` (string): Root table of the complex object  
 - **Return**: A dictionary with the action status.
   - Succes: `{status: ok}`
-  - Failure: `{status:failed, message ("...")}`
+  - Failure: `{status:failed, message: "..."}`
 
 ## TAP service getter
 - **Method**: 
@@ -22,8 +28,9 @@
   - Returns the connection parameters
 - **Params**: None
 - **Return**: A dictionary with the action status.
-  - Succes: Dict with the following keys `{tapservice, schema, table}`
-  - Failure: `{status:failed, message ("No active TAP connection")}`
+  - Succes: Dict with the following keys `{status: ok , service: {tapservice, schema, table}}`
+    The table does not include  the schema.
+  - Failure: `{status:failed, message: "No active TAP connection}`
 
 ## JSON object map getter
 - **Method**: 
@@ -32,8 +39,8 @@
   - Returns the JSON map of the current connection
 - **Params**: None
 - **Return**: A dictionary with the action status.
-  - Succes: JSON map
-  - Failure: `{status:failed, message ("No active TAP connection")}`
+  - Succes: `{status: ok , object_map: {object map}}`
+  - Failure: `{status:failed, message: "No active TAP connection"}`
 
 ## JSON joint table getter
 - **Method**: 
@@ -45,7 +52,22 @@
     If `table` is undefined, the root table is taken as base table.
 - **Return**: A dictionary with the searched tables.
   All table names are returned as simple name (without the schema name)
-  - Succes: `{base_table: baseTable: [table1, .....]}`
+  - Succes: `{status: ok , base_table: baseTable joint_tables: [table1, .....]}`
   - Failure: 
-    - Not connected: `{status:failed, message ("No active TAP connection")}`
-    - Wrong table: `{status:failed, message ("table 'baseTable' is not part of the object map")}`
+    - Not connected: `{status:failed, message: "No active TAP connection"}`
+    - Wrong table: `{status:failed, message: "table 'baseTable' is not part of the object map"}`
+
+## ADQL query getter
+- **Method**: 
+  - `getRootQuery`
+- **Params**: 
+  - None
+- **Action**:
+  - Returns the ADQL query returning all the ids of the root table filtered by all constraints put on joint tables at any levels
+- **Return**: A dictionary with the searched tables.
+  All table names are returned as simple name (without the schema name)
+  - Succes: `{status: ok, query: query}`
+  - Failure: 
+    - Not connected: `{status:failed, message: "No active TAP connection"}`
+    - Other error: `{status:failed, message:"table 'baseTable' is not part of the object map"}`
+

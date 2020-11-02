@@ -6,6 +6,7 @@
 - Table names can be given as qualified names (schema.table) or not (table)
 - Table names are never returned as qualified names (schema.table) but always as simple table names
 - The column descriptors (namely `Attribute_Handler`) always have the same structure `{name, db_name, type, ucd, utype, description, range}`
+  - Field description:
     - `name`: Orginal name of the field
     - `db_name`: Field name as known by the DB.  Must be used to set constraints
     - `type`: data abse type of the attribute (string, int...) 
@@ -52,7 +53,7 @@
 - **Params**: None
 - **Return**: A dictionary with the action status.
   - Succes: Dict with the following keys `{status: ok , service: {tapservice, schema, table}}`
-    The table does not include  the schema.
+    The table does not include the schema name.
   - Failure: `{status:failed, message: "No active TAP connection}`
 
 ## JSON object map getter
@@ -65,17 +66,17 @@
   - Succes: `{status: ok , object_map: {object map}}`
   - Failure: `{status:failed, message: "No active TAP connection"}`
 
-## JSON joint table getter
+## JSON joined table getter
 - **Method**: 
-  - `getJointTables`
+  - `getJoinedTables`
 - **Params**: 
   - `baseTable` (string): Table from which joint table are searched  
 - **Action**:
-  - Returns the list of the tables joint with `table`
+  - Returns the list of the tables joined with `table`
     If `table` is undefined, the root table is taken as base table.
 - **Return**: A dictionary with the searched tables.
   All table names are returned as simple name (without the schema name)
-  - Succes: `{status: ok , base_table: baseTable joint_tables: [table1, .....]}`
+  - Succes: `{status: ok , base_table: baseTable joined_tables: [table1, .....]}`
   - Failure: 
     - Not connected: `{status:failed, message: "No active TAP connection"}`
     - Wrong table: `{status:failed, message: "table 'baseTable' is not part of the object map"}`
@@ -86,9 +87,9 @@
 - **Params**: 
   - None
 - **Action**:
-  - Returns the ADQL query returning all the ids of the root table filtered by all constraints put on joint tables at any levels
+  - Returns the ADQL query returning all the ids of the root table filtered by all constraints put on joined tables at any levels
 - **Return**: A dictionary with the searched tables.
-  All table names are returned as simple name (without the schema name)
+  All table names are returned as simple names (without the schema name)
   - Succes: `{status: ok, query: query}`
   - Failure: 
     - Not connected: `{status:failed, message: "No active TAP connection"}`
@@ -100,7 +101,7 @@
 - **Params**: 
   - None
 - **Action**:
-  - Runs the ADQL query returning all the ids of the root table filtered by all constraints put on joint tables at any levels.
+  - Runs the ADQL query returning all the ids of the root table filtered by all constraints put on joined tables at any levels.
     This method uses the async/await pattern to be synchrone like.
 - **Return**: A status with the number of records found.
   - Succes: `{status: ok, result_size: size}`
@@ -114,8 +115,8 @@
 - **Params**: 
   - None
 - **Action**:
-  - Returns the ids returned  by the ADQL query on the root table filtered by all constraints put on joint tables at any levels.
-- **Return**: A status with an id list.
+  - Returns the ids returned  by the ADQL query on the root table filtered by all constraints put on joined tables at any levels.
+- **Return**: A status with the id list.
   - Succes: `{status: ok, root_ids: [id1, id2...]}`
   - Failure: 
     - Not connected: `{status:failed, message: "No active TAP connection"}`
@@ -127,18 +128,19 @@
 - **Params**: 
   - None
 - **Action**:
-  - Returns all fields of root table rows returned  by the ADQL query on the root table filtered by all constraints put on joint tables at any levels.
+  - Returns all fields of root table rows returned  by the ADQL query on the root table filtered by all constraints put on joined tables at any levels.
 - **Return**: A status with a list of field value arrays.
   - Succes: `{status: ok, field_values: [[field1, field2...],[field1, field2...]..]}`
   - Failure: 
     - Not connected: `{status:failed, message: "No active TAP connection"}`
     - Other error: `{status:failed, message: error_message}`
 
-## Joint table ids getter
+## Joined table ids getter
 - **Method**: 
   - `getTableQueryIds`
 - **Params**: 
-  - `table`: string 
+  - `table`: string   
+  - `join_key`: any: join key value
 - **Action**:
   - Returns the ids returned  by the ADQL query on `table` filtered by all constraints put on joint tables at any levels.
 - **Return**: A status with an id list.
@@ -152,6 +154,7 @@
   - `getTableFields`
 - **Params**: 
   - `table`: string 
+  - `join_key`: any: join key value
 - **Action**:
   - Returns all fields of the table rows returned  by the ADQL query on `table` filtered by all constraints put on joint tables at any levels.
 - **Return**: A status with a list of field value arrays.

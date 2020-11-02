@@ -5,6 +5,10 @@
 - In case of failurem the returned message are like `{status:failed_or_other_status, message: "..."}`. The `message` content is case specific.
 - Table names can be given as qualified names (schema.table) or not (table)
 - Table names are never returned qualified names (schema.table) but always as simple table names
+- The column descriptors (namely attribute handler) always have the same structure `{name, db_name, type, ucd, utype, description, range}`
+  - Only db_name and type have alzays to be set
+  - If no name is given `name` takes the `dn_name` value.
+  - All fields must be in the response, even those taht are not set
 
 ## Connect a TAP service
 - **Method**: 

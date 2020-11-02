@@ -134,9 +134,22 @@
 - **Params**: 
   - `table`: string 
 - **Action**:
-  - Returns all fields of root table rows returned  by the ADQL query on `table` filtered by all constraints put on joint tables at any levels.
+  - Returns all fields of the table rows returned  by the ADQL query on `table` filtered by all constraints put on joint tables at any levels.
 - **Return**: A status with a list of field value arrays.
   - Succes: `{status: ok, field_values: [[field1, field2...],[field1, field2...]..]}`
+  - Failure: 
+    - Not connected: `{status:failed, message: "No active TAP connection"}`
+    - Other error: `{status:failed, message: error_message}`
+
+## Attribute handler getter
+- **Method**: 
+  - `getTableAttributeHandlers`
+- **Params**: 
+  - `table`: string 
+- **Action**:
+  - Returns the `table` attribute handlers.
+- **Return**: A status with a list of AttributeHandlers.
+  - Succes: `{status: ok, attribute_handlers: [{AH1, {AH2}...]}`
   - Failure: 
     - Not connected: `{status:failed, message: "No active TAP connection"}`
     - Other error: `{status:failed, message: error_message}`

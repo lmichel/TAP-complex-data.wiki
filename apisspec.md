@@ -2,13 +2,21 @@
 
 ## General rules
 - In any cases, all functions return a JSON with a field named `status` which value is set as `ok` in case of success. The rest of the messages is specific to each service. 
-- In case of failurem the returned message are like `{status:failed_or_other_status, message: "..."}`. The `message` content is case specific.
+- In case of failure returned messages are like `{status:failed_or_other_status, message: "..."}`. The `message` content is case-specific.
 - Table names can be given as qualified names (schema.table) or not (table)
-- Table names are never returned qualified names (schema.table) but always as simple table names
+- Table names are never returned as qualified names (schema.table) but always as simple table names
 - The column descriptors (namely `Attribute_Handler`) always have the same structure `{name, db_name, type, ucd, utype, description, range}`
-  - Only db_name and type have alzays to be set
+    - `name`: Orginal name of the field
+    - `db_name`: Field name as known by the DB.  Must be used to set constraints
+    - `type`: data abse type of the attribute (string, int...) 
+    - `ucd`: Unified Content Descriptor
+    - `utype`: Model binding
+    - `descriptor`: Text descriptor
+    - `range`: Range of supported values: `{min, max}` or `[val1, val2...]`
+  - Only `db_name` and `type` have always to be set.
   - If no name is given `name` takes the `dn_name` value.
-  - All fields must be in the response, even those taht are not set
+  - All fields must be in the response, even the not set ones.
+  - `Attribute_Handler` are managed by a specific JS class.
 
 ## Connect a TAP service
 - **Method**: 

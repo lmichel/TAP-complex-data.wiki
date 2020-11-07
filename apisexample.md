@@ -31,3 +31,83 @@ table1(key1) joint with table2(key2)
   }
 }
 ```
+
+#### Message returned getObjectMap
+```json
+{
+  "status": "OK",
+  "base_table": "table1",
+  "joined_tables": [
+    "table2"
+  ]
+}
+```
+
+#### Message returned getRootQuery
+```json
+{
+  "status": "OK",
+  "query": "SELECT TOP 100 public.table1.key1 FROM public.table1"
+}
+```
+
+### Get attribute of table1 (getTableAttributeHandlers)
+
+Let's suppose that `table1` has one column named `col1`
+```json
+{
+  "status": "OK",
+  "attribute_handlers": [{"name": "col1", "db_name":  "col1", "type"; "int", "ucd": "", "utype": "", "description": "", "range": ""}]
+}
+```
+
+
+### Set a Constraint on table1
+
+Let's suppose we want `col1 > 0`
+
+API call: `setTableConstraint("table1", "col1 > 0")`
+
+#### Message returned getRootQuery
+```json
+{
+  "status": "OK",
+  "query": "SELECT TOP 100 public.table1.key1 FROM public.table1 WHERE public.table1.col1 > 0"
+}
+```
+
+### Get attribute of table2 (getTableAttributeHandlers)
+
+Let's suppose that `table2` has one column named `col2`
+```json
+{
+  "status": "OK",
+  "attribute_handlers": [{"name": "col2", "db_name":  "col2", "type"; "int", "ucd": "", "utype": "", "description": "", "range": ""}]
+}
+```
+
+### Set a Constraint on table2
+
+Let's suppose we want `col2 = 99`
+
+API call: `setTableConstraint("table2", "col2 = 99")`
+
+#### Message returned getRootQuery
+```json
+{
+  "status": "OK",
+  "query": "SELECT TOP 100 public.table1.key1 FROM public.table1 "
+           "JOIN public.table2 ON public.table2.key2 = public.table1 "
+           "WHERE public.table1.col1 > 0 AND public.table2.col2 = 99"
+}
+```
+### Run the query on the root table with getQueryIds
+
+Let's suppose the only one row (key1 = 12345) of table1 marches the query
+```json
+{
+   status: "ok", 
+   root_ids: [12345]}
+```
+
+### Run the query the joint tabke with getTableQueryIds

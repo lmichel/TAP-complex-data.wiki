@@ -144,7 +144,7 @@
 - **Action**:
   - Returns the ids returned  by the ADQL query on `table` filtered by all constraints put on joint tables at any levels.
 - **Return**: A status with an id list.
-  - Succes: `{status: ok, root_ids: [id1, id2...]}`
+  - Succes: `{status: ok, ids: [id1, id2...]}`
   - Failure: 
     - Not connected: `{status:failed, message: "No active TAP connection"}`
     - Other error: `{status:failed, message: error_message}`

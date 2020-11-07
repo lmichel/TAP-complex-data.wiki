@@ -1,3 +1,4 @@
 # Welcome to the TAP-complex-data wiki!
 
 - Javascript API [specification](apisspec)
+- Javascript API [example](apisexample)

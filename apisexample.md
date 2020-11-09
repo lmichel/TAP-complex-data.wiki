@@ -7,7 +7,7 @@ Let's consider the following schema:
 table1(key1) joined with table2(key2)
 ```
 
-#### Message returned getObjectMap
+#### Message returned by getObjectMap
 
 ```json
 {
@@ -32,7 +32,7 @@ table1(key1) joined with table2(key2)
 }
 ```
 
-#### Message returned by getObjectMap
+#### Message returned by getJoinedTables("table1")
 ```json
 {
   "status": "OK",

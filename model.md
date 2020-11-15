@@ -1,5 +1,7 @@
 ### JSON Map of a Table Hierarchy
 
+#### JSON Model
+
 The json map has 3 blocks:
 * `root_table`: gives the location of the root table
 * `table`: flat list of all the tables contained in the hierarchy. This flat list allows a direct acces to table descriptions without browsing the hierarchy.
@@ -18,17 +20,17 @@ The json map has 3 blocks:
   "tables":{
      "table1" :{
        "description": "...",       
-       "column": [],
+       "columns": [],
        "constraints": ""
      },
      "table2" :{
        "description": "...",       
-       "column": [],
+       "columns": [],
        "constraints": ""
      },
      "table11" :{
        "description": "...",       
-       "column": [],
+       "columns": [],
        "constraints": ""
      },
      ...
@@ -55,3 +57,11 @@ The json map has 3 blocks:
   }
 }
 ```
+
+#### Usage Rules
+
+* When attribute handlers are requested, the API will first look at the `table`block whether the attribute handlers are already in the `column` field. If not, they are searched in the DB and stored in  the json.
+
+* Constraints are set (and removed from) the `tables` elements.
+
+* To build a complex query, we go through the `map`. On each node we look at `tables` to see whether there is a constraint. If there is one, we build the join accordingly.

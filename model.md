@@ -10,15 +10,15 @@
        "column": [],
        "constraints": ""
      },
-  "table2" :{
-      "description": "...",       
-      "column": [],
-      "constraints": ""
+     "table2" :{
+       "description": "...",       
+       "column": [],
+       "constraints": ""
      },
-  "table11" :{
-      "description": "...",       
-      "column": [],
-      "constraints": ""
+     "table11" :{
+       "description": "...",       
+       "column": [],
+       "constraints": ""
      },
      ...
    },
@@ -31,13 +31,13 @@
             "join_tables": {
                "table11": {
                  "from": "key1",
-                 "target": "key11"
+                 "target": "key11",
                  "join_tables": {}
                  }
             },
             "table2": {
               "from": "key1",
-              "target": "key2"
+              "target": "key2",
               "join_tables": {}
              }, 
            ...

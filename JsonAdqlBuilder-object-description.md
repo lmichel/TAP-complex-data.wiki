@@ -34,7 +34,7 @@ The field `joints` store all known joints extracted from the object map, `active
         }
     },
 
-    "reverseParentNodeTree":{
+    "flattenedParentNodeTree":{
         "table_2":[
             "table_3"
         ]

@@ -118,3 +118,18 @@ The field `joints` store all known joints extracted from the object map, `active
    - `table`:String; unqualified name of the node table
  - return : 
    - `{"status": true|false, "error?" : {},"constraint?":""}`
+
+### Error Object
+The error object's main goal is to contain as much information as possible in order to be able to understand and handle the error.
+`Internal` errors are error raised by Tap Complex like "No active Tap connection".
+`JavaScript` errors are raised by JavaScript it can be a bug or an unhandled wrong parameter.
+`parameters` contain a copy of all parameters received by the function
+`log` contain addition data like error message or stacktraces in case of JavaScript errors.
+
+```JSON
+{
+    "type" : "Internal|JavaScript|...",
+    "parameters" : {"pram1":"val1"},
+    "logs" : ""
+}
+```

@@ -128,7 +128,6 @@ The error object's main goal is to contain as much information as possible in or
 
 ```JSON
 {
-    "type" : "Internal|JavaScript|...",
     "parameters" : {"pram1":"val1"},
     "logs" : ""
 }

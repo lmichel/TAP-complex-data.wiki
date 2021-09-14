@@ -20,21 +20,21 @@ The field `joints` store all known joints extracted from the object map, `active
         "table_1" : {
           "from" : "table_1_key",
           "target" : "table_Root_key",
-          "node" : "table_Root"
+          "parentNode" : "table_Root"
         },
         "table_2" : {
             "from" : "table_2_key",
             "target" : "table_Root_key",
-            "node" : "table_Root"
+            "parentNode" : "table_Root"
         },
         "table_3" : {
             "from" : "table_3_key",
             "target" : "table_2_key",
-            "node" : "table_2"
+            "parentNode" : "table_2"
         }
     },
 
-    "nodes":{
+    "reverseParentNodeTree":{
         "table_2":[
             "table_3"
         ]
@@ -56,14 +56,14 @@ The field `joints` store all known joints extracted from the object map, `active
 
 ### Constraints management
 
-#### setConstraint
+#### setTableConstraint
  - params : 
    - `table`:String; unqualified name of the constraint table
    - `constraint`:String; valid adql constraint only constraining table, without any starting or leading adql keyword (`WHERE`,`OR`,`AND`, ...)
  - return : 
    - `{"status": true|false, "error?" : {}}`
 
-#### setContraints
+#### setTableContraints
  - info : this method builds and set multiple constraints for a single table.
  - params : 
    - `table`:String; unqualified name of the constraint table
@@ -73,7 +73,7 @@ The field `joints` store all known joints extracted from the object map, `active
  - return : 
    - `{"status": true|false, "error?" : {},"constraint?" : "The constraint built and set"}`
 
-#### removeConstraints
+#### removeTableConstraints
  - info : remove any constraints on the table `table`
  - params : 
    - `table`:String; unqualified name of the table
@@ -85,14 +85,14 @@ The field `joints` store all known joints extracted from the object map, `active
 #### getAdqlJoints
  - info : create a string containing all active ADQL joints from the starting node ignoring any joints on same or higher level other nodes
  - params : 
-   - `node`:String; Optional unqualified name of the node table or the root table if unspecified
+   - `table`:String; Optional unqualified name of the node table or the root table if unspecified
  - return : 
    - `{"status": true|false, "error?" : {},"adqlJoints?":"adql active joints"}`
 
 #### getAdqlConstraints
  - info : create a string containing all active ADQL constraints from the starting node ignoring any joints on same or higher level other nodes
  - params : 
-   - `node`:String; Optional unqualified name of the node table or the root table if unspecified
+   - `table`:String; Optional unqualified name of the node table or the root table if unspecified
  - return : 
    - `{"status": true|false, "error?" : {},"adqlConstraints?":"adql active constraints"}`
 
@@ -105,14 +105,14 @@ The field `joints` store all known joints extracted from the object map, `active
  - return : 
    - `{"status": true|false, "error?" : {},"keys?":["keys","set"]}`
 
-#### isJoined
+#### isTableJoined
  - info : check if the selected table is actively joint 
  - params : 
    - `table`:String; unqualified name of the node table
  - return : 
    - `{"status": true|false, "error?" : {},"joined?":true|false}`
 
-#### getConstraint
+#### getTableConstraint
  - info : return the constraint put on the selected table or an empty string if no constraint is set
  - params : 
    - `table`:String; unqualified name of the node table

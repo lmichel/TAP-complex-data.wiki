@@ -1,0 +1,120 @@
+# Disclaimer
+
+**Under any circumstances no fields of this object should be directly acceded.** This object is meant to be use only by the API and Connector parts and not by any external scripts. This page is parts of the internal documentation of the Tap Complex code.
+
+# General information
+
+The JsonAdqlBuilder object aims to store and process data about adql constraints and joints relation between tables. All of these data and methods use the root table, defined in the object map, as a base referential . This means that all data about joints will be created by seeing the database structure through the tree view of the object map.
+
+All methods will return an object like `{"status":true|false "error": {}...}` where the `status` field describe if the call is successful or not, the `error` field is only present if `status` is false and is an object described later in this page.
+
+## Internal data storage structure
+The field `joints` store all known joints extracted from the object map, `activeJoints` store the name of all active and needed joints ensuring no table is joint twice and any level joints has all of their required joint added.  
+
+```JSON
+{
+    "rootTable" : "table_Root",
+    "scheme" : "'public'",
+
+    "joints" : {
+        "table_1" : {
+          "from" : "table_1_key",
+          "target" : "table_Root_key",
+          "node" : "table_Root"
+        },
+        "table_2" : {
+            "from" : "table_2_key",
+            "target" : "table_Root_key",
+            "node" : "table_Root"
+        },
+        "table_3" : {
+            "from" : "table_3_key",
+            "target" : "table_2_key",
+            "node" : "table_2"
+        }
+    },
+
+    "nodes":{
+        "table_2":[
+            "table_3"
+        ]
+    },
+
+    "conditions":{
+        "table_3" : "adql valid condition for table 3"
+    },
+
+    "activeJoints" : [
+        "table_2",
+        "table_3"
+    ]
+
+ }
+```
+
+## Methods specification
+
+### Constraints management
+
+#### setConstraint
+ - params : 
+   - `table`:String; unqualified name of the constraint table
+   - `constraint`:String; valid adql constraint only constraining table, without any starting or leading adql keyword (`WHERE`,`OR`,`AND`, ...)
+ - return : 
+   - `{"status": true|false, "error?" : {}}`
+
+#### setContraints
+ - info : this method builds and set multiple constraints for a single table.
+ - params : 
+   - `table`:String; unqualified name of the constraint table
+   - `constraints`:Array[String]; an array valid adql constraint only constraining table, without any starting or leading adql keyword (`WHERE`,`OR`,`AND`, ...)
+   - `logic`:Array[String]; Optional an array of valid adql binary boolean operator (`AND`,`OR`) to be use to merge the constraints. If logic is too small and `strict` is either undefined or false no error is raised and the array gets looped to fill the missing blank.
+   - `strict`:boolean Optional define if `logic` should exactly have the correct size according to `logic`'s size
+ - return : 
+   - `{"status": true|false, "error?" : {},"constraint?" : "The constraint built and set"}`
+
+#### removeConstraints
+ - info : remove any constraints on the table `table`
+ - params : 
+   - `table`:String; unqualified name of the table
+ - return : 
+   - `{"status": true|false, "error?" : {}}`
+
+### ADQL request building helpers
+
+#### getAdqlJoints
+ - info : create a string containing all active ADQL joints from the starting node ignoring any joints on same or higher level other nodes
+ - params : 
+   - `node`:String; Optional unqualified name of the node table or the root table if unspecified
+ - return : 
+   - `{"status": true|false, "error?" : {},"adqlJoints?":"adql active joints"}`
+
+#### getAdqlConstraints
+ - info : create a string containing all active ADQL constraints from the starting node ignoring any joints on same or higher level other nodes
+ - params : 
+   - `node`:String; Optional unqualified name of the node table or the root table if unspecified
+ - return : 
+   - `{"status": true|false, "error?" : {},"adqlConstraints?":"adql active constraints"}`
+
+### Other useful getters
+
+#### getJoinKeys
+ - info : return a set containing all fields which are use as join keys on/by the selected table
+ - params : 
+   - `table`:String; unqualified name of the node table or the root table if unspecified
+ - return : 
+   - `{"status": true|false, "error?" : {},"keys?":["keys","set"]}`
+
+#### isJoined
+ - info : check if the selected table is actively joint 
+ - params : 
+   - `table`:String; unqualified name of the node table
+ - return : 
+   - `{"status": true|false, "error?" : {},"joined?":true|false}`
+
+#### getConstraint
+ - info : return the constraint put on the selected table or an empty string if no constraint is set
+ - params : 
+   - `table`:String; unqualified name of the node table
+ - return : 
+   - `{"status": true|false, "error?" : {},"constraint?":""}`

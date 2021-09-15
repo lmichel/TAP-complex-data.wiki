@@ -119,6 +119,13 @@ The field `joints` store all known joints extracted from the object map, `active
  - return : 
    - `{"status": true|false, "error?" : {},"constraint?":""}`
 
+#### getSubTables
+ - info : create a list of all tables which are deeper than the selected rootTable in the objectMap's tree representation of the DB
+ - param : 
+   - `table`String; Optional, unqualified name of the node table or the root table if unspecified
+ - return : 
+   - `{"status": true|false, "error?" : {},"subTables?":""}`
+
 ### Error Object
 The error object's main goal is to contain as much information as possible in order to be able to understand and handle the error.
 `Internal` errors are error raised by Tap Complex like "No active Tap connection".

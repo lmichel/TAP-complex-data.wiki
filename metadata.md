@@ -6,3 +6,20 @@ We need to hard-code some rules that must be applied to meta-data either loaded 
 
 All this logic must be implemented in a specific module formerly named _reservoir sémantique_
 
+## Service Descriptor
+
+In order to avoid full URL hard-coded in the JS we can have a dictionnary hosting the main parameters attached to services.
+```json
+
+{
+  "SIMBAD": {
+    "url": "http://simbad.u-strasbg.fr/simbad/sim-tap/sync",
+    "format": "votable",
+    "lang": "adql",
+    "request": "doQuery"
+  },
+...
+}
+```
+
+This dictionary must be accessed wit specific methods TBD. The point is to refer to the servers by using nicknames which will be also used as labels on the GUI. 

@@ -82,6 +82,14 @@ The field `joints` store all known joints extracted from the object map, `active
 
 ### ADQL request building helpers
 
+#### getSubTables
+ - info : create a list of all tables which are deeper than the selected rootTable in the objectMap's tree representation of the DB
+ - params : 
+   - `table`:String; Optional, unqualified name of the node table or the root table if unspecified
+   - `degree`:int; Optional, degree of deepness allowed. `Number.MAX_VALUE` if unspecified.
+ - return : 
+   - `{"status": true|false, "error?" : {},"subTables?":"set of all known sub tables"}`
+
 #### getAdqlJoints
  - info : create a string containing all active ADQL joints from the starting node ignoring any joints on same or higher level other nodes
  - params : 
@@ -135,7 +143,7 @@ The error object's main goal is to contain as much information as possible in or
 
 ```JSON
 {
-    "parameters" : {"pram1":"val1"},
+    "params" : {"pram1":"val1"},
     "logs" : ""
 }
 ```

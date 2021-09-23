@@ -82,14 +82,6 @@ The field `joints` store all known joints extracted from the object map, `active
 
 ### ADQL request building helpers
 
-#### getSubTables
- - info : create a list of all tables which are deeper than the selected rootTable in the objectMap's tree representation of the DB
- - params : 
-   - `table`:String; Optional, unqualified name of the node table or the root table if unspecified
-   - `degree`:int; Optional, degree of deepness allowed. `Number.MAX_VALUE` if unspecified.
- - return : 
-   - `{"status": true|false, "error?" : {},"subTables?":"set of all known sub tables"}`
-
 #### getAdqlJoints
  - info : create a string containing all active ADQL joints from the starting node ignoring any joints on same or higher level other nodes
  - params : 
@@ -101,6 +93,7 @@ The field `joints` store all known joints extracted from the object map, `active
  - info : create a string containing all active ADQL constraints from the starting node ignoring any joints on same or higher level other nodes
  - params : 
    - `table`:String; Optional unqualified name of the node table or the root table if unspecified
+   - `joinKeyVal`:String; Optional, specific value of the key used to join `table` to his `parentNode`. This value is used to create an additional constraint and ignore if `table` is either undefined or the rootTable .
  - return : 
    - `{"status": true|false, "error?" : {},"adqlConstraints?":"adql active constraints"}`
 
@@ -129,10 +122,18 @@ The field `joints` store all known joints extracted from the object map, `active
 
 #### getSubTables
  - info : create a list of all tables which are deeper than the selected rootTable in the objectMap's tree representation of the DB
- - param : 
-   - `table`String; Optional, unqualified name of the node table or the root table if unspecified
+ - params : 
+   - `table`:String; Optional, unqualified name of the node table or the root table if unspecified
+   - `degree`:int; Optional, degree of deepness allowed. `Number.MAX_VALUE` if unspecified.
  - return : 
-   - `{"status": true|false, "error?" : {},"subTables?":""}`
+   - `{"status": true|false, "error?" : {},"subTables?":"set of all known sub tables"}`
+
+#### getLowerJoints
+ - info : Search and return all direct joint from the selected table to another. Only joints which goes deeper une the tree representation are returned ie table 1 is joined to the root and to table 2 and 3 then this method will only return joints to table 2 and 3. Joints are described following the same pattern as in the JsonAdqlBuilder specs
+ - params : 
+   - table:String; Table from which joined table are searched 
+ - return : 
+   - `{"status": true|false, "error?" : {},"joints?":"dictionary of all found joints"}`
 
 ### Error Object
 The error object's main goal is to contain as much information as possible in order to be able to understand and handle the error.

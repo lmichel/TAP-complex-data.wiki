@@ -46,4 +46,17 @@ When the user wants to access a table (table browsing or constraint setup):
        3. Add the `selected_values` and the `default_values`
        4. Select those that must be displayed by default
        5. Store them in the `ObjectMap`
-    
+
+#### Storing `AttribueHandler` in the `ObjectMap`
+
+Model changes:
+- Both `select_values []` and `default_value` must be added to the current AH implementation.
+- A new field will be added to the `ObjectMap`: `tables->table_name->disp_columns`. It contains the AH to be displayed. This list is set with default values, but if can be updated by some user selection.
+
+Workflow:
+- Run the appropriate query on the TAP schema 
+- Build one AH per column
+- Set both `selected_values` and `default_values` field
+- Store them in `tables->table_name->columns` as a dictionary with `db_name` as key.
+- Select those to be display
+- Populate the `tables->table_name->disp_columns` with them.

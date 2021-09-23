@@ -51,12 +51,55 @@ When the user wants to access a table (table browsing or constraint setup):
 
 Model changes:
 - Both `select_values []` and `default_value` must be added to the current AH implementation.
-- A new field will be added to the `ObjectMap`: `tables->table_name->disp_columns`. It contains the AH to be displayed. This list is set with default values, but if can be updated by some user selection.
+- A new field will be added to the `ObjectMap`: `tables->table_name->disp_columns`. It contains the AHs to be selected and possibly displayed. This list is set with default values, but it can be updated by some user selection.
 
 Workflow:
 - Run the appropriate query on the TAP schema 
 - Build one AH per column
 - Set both `selected_values` and `default_values` field
 - Store them in `tables->table_name->columns` as a dictionary with `db_name` as key.
-- Select those to be display
+- Select those to be selected to either be displayed or used for browsing anchors.
 - Populate the `tables->table_name->disp_columns` with them.
+
+#### Setting AH `selected_values` and `default_values` fields
+
+- The semantic tank contain a hard-coded dictionary with these values
+- Only the columns having preset `selected_values` or `default_values` are in that dictionary.
+
+ex:
+```json
+"preset_ah_values" : {
+    "calib_level": {
+        "selected_values": [1,2,3],
+        "default_value": 2
+    },
+    ...
+}
+```
+
+These values will be used by the constraint editors to tell the users what can they get or not.
+
+#### Selecting the columns to be selected with the tqble queries.
+
+There are 2 categories of columns to be selected:
+- The join keys: They are not displayed as such but they are used to build anchors on sub-tables. They are identified with the `ObjectMap` keys.
+- The values of interest: There a few categories of parameters that are interesting for most of the users:
+  - object names
+  - object positions
+  - object luminosity 
+- The semantic tank will provide a mechanism based on the UCDs to select at most one column per category.
+  - UCDs is a shared vocabulary defining the column content.
+  - TAP (can) provides UCDs for all exposed columns.
+- Each category is set with a list of UCDs ordered by descending importance:
+
+```json
+{
+"name":["meta.id;meta.main", "meta.id"],
+"longitude": ["pos.eq.ra;meta.main", "pos.gal.lon;meta.main","pos.eq.ra", "pos.gal.lon",
+"latitude": ["pos.eq.dec;meta.main", "pos.gal.lat;meta.main","pos.eq.dec", "pos.gal.lat",
+"luminosity": [.....]
+}
+```
+
+- The column selection will be made per category
+- The analyzer iterate on the UCD list for each column. Columns are selected when the list value matches the column UCD.

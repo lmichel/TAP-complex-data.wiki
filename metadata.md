@@ -23,3 +23,13 @@ In order to avoid full URL hard-coded in the JS we can have a dictionnary hostin
 ```
 
 This dictionary must be accessed wit specific methods TBD. The point is to refer to the servers by using nicknames which will be also used as labels on the GUI. 
+
+
+## Column Descriptors Management
+
+The TAP protocol provides an accurate description of the exposed columns.
+
+- The column descriptors are modeled as `AttribueHandler` instances
+- The `AttribueHandler` are stored on demand
+- The selection of the `AttribueHandler` to be displayed rely on rules described below
+- The meta-data that are not in the TAP `AttribueHandler` are hard-coded

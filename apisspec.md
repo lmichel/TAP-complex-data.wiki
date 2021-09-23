@@ -1,8 +1,8 @@
 # Javascript API specifications
 
 ## General rules
-- In any cases, all functions return a JSON with a field named `status` which value is set as `ok` in case of success. The rest of the messages is specific to each service. 
-- In case of failure returned messages are like `{status:failed_or_other_status, message: "..."}`. The `message` content is case-specific.
+- In any cases, all functions return a JSON with a field named `status` which value is set as `true` in case of success. The rest of the messages is specific to each service. 
+- In case of failure returned messages are like `{status:false, error: {}}`. The `error` content is specified in the JsonAdqlBuilder's page.
 - Table names can be given as qualified names (schema.table) or not (table)
 - Table names are never returned as qualified names (schema.table) but always as simple table names
 - The column descriptors (namely `Attribute_Handler`) always have the same structure `{name, db_name, type, ucd, utype, description, range}`
@@ -20,7 +20,7 @@
   - `Attribute_Handler` are managed by a specific JS class.
 
 ## Connect a TAP service
-- **Method**: 
+- **Async Method**: 
   - `connect`
 - **Action**:
   - Connect the TAP service
@@ -31,8 +31,8 @@
   - `schema` (string): Schema containing the complex object  
   - `table` (string): Root table of the complex object  
 - **Return**: A dictionary with the action status.
-  - Succes: `{status: ok}`
-  - Failure: `{status:failed, message: "..."}`
+  - Succes: `{status: true}`
+  - Failure: `{status:false, error: {}}`
 
 ## Disconnect a TAP service
 - **Method**: 
@@ -42,8 +42,8 @@
   - Reset all stored data
 - **Params**: None
 - **Return**: A dictionary with the action status.
-  - Succes: `{status: ok}`
-  - Failure: `{status:failed, message: "..."}`
+  - Succes: `{status: true}`
+  - Failure: `{status:false, error: {}}`
 
 ## TAP service getter
 - **Method**: 
@@ -52,19 +52,19 @@
   - Returns the connection parameters
 - **Params**: None
 - **Return**: A dictionary with the action status.
-  - Succes: Dict with the following keys `{status: ok , service: {tapservice, schema, table}}`
+  - Succes: Dict with the following keys `{status: true , service: {tapservice, schema, table}}`
     The table does not include the schema name.
-  - Failure: `{status:failed, message: "No active TAP connection}`
+  - Failure: `{status:false, error: {}}`
 
 ## JSON object map getter
-- **Method**: 
+- **Async Method**: 
   - `getObjectMap`
 - **Action**:
   - Returns the JSON map of the current connection
 - **Params**: None
 - **Return**: A dictionary with the action status.
-  - Succes: `{status: ok , object_map: {object map}}`
-  - Failure: `{status:failed, message: "No active TAP connection"}`
+  - Succes: `{status: true , object_map: {object map}}`
+  - Failure: `{status:false, error: {}}`
 
 ## JSON joined table getter
 - **Method**: 
@@ -76,10 +76,8 @@
     If `table` is undefined, the root table is taken as base table.
 - **Return**: A dictionary with the searched tables.
   All table names are returned as simple name (without the schema name)
-  - Succes: `{status: ok , base_table: baseTable joined_tables: [table1, .....]}`
-  - Failure: 
-    - Not connected: `{status:failed, message: "No active TAP connection"}`
-    - Wrong table: `{status:failed, message: "table 'baseTable' is not part of the object map"}`
+  - Succes: `{status: true , base_table: baseTable joined_tables: [table1, .....]}`
+  - Failure: `{status:false, error: {}}`
 
 ## ADQL query getter
 - **Method**: 
@@ -90,53 +88,45 @@
   - Returns the ADQL query returning all the ids of the root table filtered by all constraints put on joined tables at any levels
 - **Return**: A dictionary with the searched tables.
   All table names are returned as simple names (without the schema name)
-  - Succes: `{status: ok, query: query}`
-  - Failure: 
-    - Not connected: `{status:failed, message: "No active TAP connection"}`
-    - Other error: `{status:failed, message:"table 'baseTable' is not part of the object map"}`
+  - Succes: `{status: true, query: query}`
+  - Failure: `{status:false, error: {}}`
 
 ## ADQL query ids getter
-- **Method**: 
+- **Async Method**: 
   - `getRootQueryIds`
 - **Params**: 
   - None
 - **Action**:
   - Returns the ids returned  by the ADQL query on the root table filtered by all constraints put on joined tables at any levels.
 - **Return**: A status with the id list.
-  - Succes: `{status: ok, root_ids: [id1, id2...]}`
-  - Failure: 
-    - Not connected: `{status:failed, message: "No active TAP connection"}`
-    - Other error: `{status:failed, message: error_message}`
+  - Succes: `{status: true, root_ids: [id1, id2...]}`
+  - Failure: `{status:false, error: {}}`
 
 ## Root field getter
-- **Method**: 
+- **Async Method**: 
   - `getRootFields`
 - **Params**: 
   - None
 - **Action**:
   - Returns all fields of root table rows returned  by the ADQL query on the root table filtered by all constraints put on joined tables at any levels.
 - **Return**: A status with a list of field value arrays.
-  - Succes: `{status: ok, field_values: [[field1, field2...],[field1, field2...]..]}`
-  - Failure: 
-    - Not connected: `{status:failed, message: "No active TAP connection"}`
-    - Other error: `{status:failed, message: error_message}`
+  - Succes: `{status: true, field_values: [[field1, field2...],[field1, field2...]..]}`
+  - Failure: `{status:false, error: {}}`
 
 ## Joined table ids getter
-- **Method**: 
-  - `getTableQueryIds`
+- **Async Method**: 
+  - `getTableSelectedField`
 - **Params**: 
   - `table`: string   
   - `join_key`: any: join key value
 - **Action**:
   - Returns the ids returned  by the ADQL query on `table` filtered by all constraints put on joint tables at any levels.
 - **Return**: A status with an id list.
-  - Succes: `{status: ok, ids: [id1, id2...]}`
-  - Failure: 
-    - Not connected: `{status:failed, message: "No active TAP connection"}`
-    - Other error: `{status:failed, message: error_message}`
+  - Succes: `{status: true, ids: [id1, id2...]}`
+  - Failure: `{status:failed, error: {}}`
 
 ## Table field getter
-- **Method**: 
+- **Async Method**: 
   - `getTableFields`
 - **Params**: 
   - `table`: string 
@@ -144,23 +134,19 @@
 - **Action**:
   - Returns all fields of the table rows returned  by the ADQL query on `table` filtered by all constraints put on joint tables at any levels.
 - **Return**: A status with a list of field value arrays.
-  - Succes: `{status: ok, field_values: [[field1, field2...],[field1, field2...]..]}`
-  - Failure: 
-    - Not connected: `{status:failed, message: "No active TAP connection"}`
-    - Other error: `{status:failed, message: error_message}`
+  - Succes: `{status: true, field_values: [[field1, field2...],[field1, field2...]..]}`
+  - Failure: `{status:false, error: {}}`
 
 ## Attribute handler getter
-- **Method**: 
+- **Async Method**: 
   - `getTableAttributeHandlers`
 - **Params**: 
   - `table`: string 
 - **Action**:
   - Returns the `table` attribute handlers.
 - **Return**: A status with a list of AttributeHandlers.
-  - Succes: `{status: ok, attribute_handlers: [{AH1, {AH2}...]}`
-  - Failure: 
-    - Not connected: `{status:failed, message: "No active TAP connection"}`
-    - Other error: `{status:failed, message: error_message}`
+  - Succes: `{status: true, attribute_handlers: [{AH1, {AH2}...]}`
+  - Failure: `{status:false, error: {}}`
 
 ## Constraint setter
 - **Method**: 
@@ -171,10 +157,8 @@
 - **Action**:
   - Writes the constraint at he right place in the object map.
 - **Return**: the operation status.
-  - Succes: `{status: ok}`
-  - Failure: 
-    - Not connected: `{status:failed, message: "No active TAP connection"}`
-    - Other error: `{status:failed, message: error_message}`
+  - Succes: `{status: true}`
+  - Failure: `{status:false, error: {}}`
 
 ## Constraint reset
 - **Method**: 
@@ -184,10 +168,8 @@
 - **Action**:
   - Removes the `table` constraints from the object map.
 - **Return**: the operation status.
-  - Succes: `{status: ok}`
-  - Failure: 
-    - Not connected: `{status:failed, message: "No active TAP connection"}`
-    - Other error: `{status:failed, message: error_message}`
+  - Succes: `{status: true}`
+  - Failure: `{status:false, error: {}}`
 
 ## All constraint reset
 - **Method**: 
@@ -196,7 +178,5 @@
 - **Action**:
   - Removes all constraints on the object map.
 - **Return**: the operation status.
-  - Succes: `{status: ok}`
-  - Failure: 
-    - Not connected: `{status:failed, message: "No active TAP connection"}`
-    - Other error: `{status:failed, message: error_message}`
+  - Succes: `{status: true}`
+  - Failure: `{status:false, error: {}}`

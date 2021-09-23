@@ -33,3 +33,17 @@ The TAP protocol provides an accurate description of the exposed columns.
 - The `AttribueHandler` are stored on demand
 - The selection of the `AttribueHandler` to be displayed rely on rules described below
 - The meta-data that are not in the TAP `AttribueHandler` are hard-coded
+
+### Workflow
+
+When the user wants to access a table (table browsing or constraint setup):
+
+1. Look whether the `AttribueHandler` od the asked table are already in the `ObjectMap`
+   1. If yes: no further actions
+   2. If no:
+       1. Run a query getting the table `AttribueHandler`
+       2. Store them in the `ObjectMap`
+       3. Add the `selected_values` and the `default_values`
+       4. Select those that must be displayed by default
+       5. Store them in the `ObjectMap`
+    

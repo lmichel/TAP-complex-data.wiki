@@ -32,12 +32,17 @@
 ```
 ### methods
 
-#### processAH
+#### selectAH
  - params : 
    - AHList:Array; list of attribute handlers
  - return : 
-   - AHList:Array; list of the same attribute handlers but with their `default_value` and `available_value` attribute set
-   - selectedAH:Array; list of attribute handlers selected to be default possible value of interest for the user may be empty
+   - selected:Array; list of attribute handlers selected to be possible default fields of interest for the user. The list may be empty
+
+#### setPresetValue
+ - params : 
+   - AHList:Array; list of attribute handlers
+ - return : 
+   - AHList:Array; list of the same attribute handlers but with their `default_value` and `available_value` attribute set according to the available data stored in the preset value storage 
 
 #### getDescriptors
  - return : 

@@ -80,6 +80,7 @@
   - Failure: `{status:false, error: {}}`
 
 ## ADQL query getter
+### DEPRECATED use `getTableQuery` instead
 - **Method**: 
   - `getRootQuery`
 - **Params**: 
@@ -92,6 +93,7 @@
   - Failure: `{status:false, error: {}}`
 
 ## ADQL query ids getter
+### DEPRECATED use `getTableSelectedField` instead
 - **Async Method**: 
   - `getRootQueryIds`
 - **Params**: 
@@ -103,6 +105,7 @@
   - Failure: `{status:false, error: {}}`
 
 ## Root field getter
+### DEPRECATED use `getTableFields` instead
 - **Async Method**: 
   - `getRootFields`
 - **Params**: 
@@ -113,17 +116,43 @@
   - Succes: `{status: true, field_values: [[field1, field2...],[field1, field2...]..]}`
   - Failure: `{status:false, error: {}}`
 
-## Joined table ids getter
+## Selected table's fields query getter
+- **Async Method**: 
+  - `getTableQuery`
+- **Params**: 
+  - `table`: string
+  - `join_key`: any: join key value
+- **Action**:
+  - Returns the ADQL query returning all the selected fiedls of the table filtered by all constraints put on joined tables at any levels
+  - if no fields are selected then all know fields used in joins and a list of default fields build by the KT is used
+- **Return**: 
+  - Succes: `{status: true, query: query}`
+  - Failure: `{status:false, error: {}}`
+
+## Selected table's fields getter
 - **Async Method**: 
   - `getTableSelectedField`
 - **Params**: 
   - `table`: string   
   - `join_key`: any: join key value
 - **Action**:
-  - Returns the ids returned  by the ADQL query on `table` filtered by all constraints put on joint tables at any levels.
+  - Returns the selected fields values returned  by the ADQL query on `table` filtered by all constraints put on joint tables at any levels.
+  - if no fields are selected then all know fields used in joins and a list of default fields build by the KT is used
 - **Return**: A status with an id list.
-  - Succes: `{status: true, ids: [id1, id2...]}`
+  - Succes: `{status: true, field_values: [[field1, field2...],[field1, field2...]..]}`
   - Failure: `{status:failed, error: {}}`
+
+## Selected table's fields query getter
+- **Async Method**: 
+  - `getTableFieldsQuery`
+- **Params**: 
+  - `table`: string
+  - `join_key`: any: join key value
+- **Action**:
+  - Returns the ADQL query returning all the fiedls of the table filtered by all constraints put on joined tables at any levels
+- **Return**: 
+  - Succes: `{status: true, query: query}`
+  - Failure: `{status:false, error: {}}`
 
 ## Table field getter
 - **Async Method**: 
